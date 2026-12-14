@@ -86,7 +86,7 @@ class CourseListView(generic.ListView):
 
 class CourseDetailView(generic.DetailView):
     model = Course
-    template_name = 'onlinecourse/course_detail_bootstrap.html'
+    template_name = 'onlinecourse/course_details_bootstrap.html'
 
 
 def enroll(request, course_id):
@@ -189,11 +189,14 @@ def show_exam_result(request, course_id, submission_id):
     submission.total_score = total_score
     submission.save()
 
+    selected_ids = [choice.id for choice in selected_choices]
+
     context = {
         'course': course,
         'submission': submission,
+        'selected_ids': selected_ids,
+        'grade': total_score,
         'question_results': question_results,
-        'total_score': total_score,
     }
 
     return render(
@@ -201,6 +204,3 @@ def show_exam_result(request, course_id, submission_id):
         'onlinecourse/exam_result_bootstrap.html',
         context
     )
-
-
-
